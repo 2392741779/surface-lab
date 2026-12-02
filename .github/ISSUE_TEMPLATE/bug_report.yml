@@ -1,0 +1,31 @@
+name: Bug report
+description: Report a build, display or input problem
+title: '[Bug] '
+body:
+  - type: input
+    id: version
+    attributes:
+      label: SurfaceLab version
+      description: Output of surface-lab --version
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Device or build environment
+      description: Device model, Android/ROM and orientation, or host OS and NDK revision
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps and result
+      description: Include whether the window appears, moves, folds and closes
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs from one attempt
+      description: Remove personal data and any real authorization input
+      render: text

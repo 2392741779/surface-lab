@@ -1,0 +1,28 @@
+# Generated Android binaries, reports, test executables and local backups
+/build/
+/dist/
+/obj/
+/libs/
+/local/
+*.zip
+*.log
+core
+core.*
+
+# Python / editor / OS files
+__pycache__/
+*.py[cod]
+.venv/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Local configuration and credentials
+.env
+.env.*
+local.properties
+*.keystore
+*.jks
+*.pem
+*.key

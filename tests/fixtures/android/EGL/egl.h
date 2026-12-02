@@ -1,0 +1,35 @@
+#pragma once
+#include <cstdint>
+using EGLDisplay = void *;
+using EGLSurface = void *;
+using EGLContext = void *;
+using EGLConfig = void *;
+using EGLNativeDisplayType = void *;
+struct ANativeWindow;
+using EGLNativeWindowType = ANativeWindow *;
+using EGLint = int32_t;
+using EGLBoolean = uint32_t;
+constexpr EGLBoolean EGL_TRUE = 1;
+constexpr EGLBoolean EGL_FALSE = 0;
+constexpr EGLDisplay EGL_NO_DISPLAY = nullptr;
+constexpr EGLSurface EGL_NO_SURFACE = nullptr;
+constexpr EGLContext EGL_NO_CONTEXT = nullptr;
+constexpr EGLNativeDisplayType EGL_DEFAULT_DISPLAY = nullptr;
+constexpr EGLint EGL_RED_SIZE=0x3024, EGL_GREEN_SIZE=0x3023, EGL_BLUE_SIZE=0x3022, EGL_ALPHA_SIZE=0x3021;
+constexpr EGLint EGL_DEPTH_SIZE=0x3025, EGL_STENCIL_SIZE=0x3026, EGL_RENDERABLE_TYPE=0x3040;
+constexpr EGLint EGL_SURFACE_TYPE=0x3033, EGL_WINDOW_BIT=4, EGL_NONE=0x3038;
+constexpr EGLint EGL_NATIVE_VISUAL_ID=0x302e, EGL_CONTEXT_CLIENT_VERSION=0x3098;
+constexpr EGLint EGL_OPENGL_ES_API=0x30a0;
+EGLint eglGetError();
+EGLDisplay eglGetDisplay(EGLNativeDisplayType);
+EGLBoolean eglInitialize(EGLDisplay, EGLint *, EGLint *);
+EGLBoolean eglBindAPI(EGLint);
+EGLBoolean eglChooseConfig(EGLDisplay, const EGLint *, EGLConfig *, EGLint, EGLint *);
+EGLBoolean eglGetConfigAttrib(EGLDisplay, EGLConfig, EGLint, EGLint *);
+EGLContext eglCreateContext(EGLDisplay, EGLConfig, EGLContext, const EGLint *);
+EGLSurface eglCreateWindowSurface(EGLDisplay, EGLConfig, EGLNativeWindowType, const EGLint *);
+EGLBoolean eglMakeCurrent(EGLDisplay, EGLSurface, EGLSurface, EGLContext);
+EGLBoolean eglSwapBuffers(EGLDisplay, EGLSurface);
+EGLBoolean eglDestroyContext(EGLDisplay, EGLContext);
+EGLBoolean eglDestroySurface(EGLDisplay, EGLSurface);
+EGLBoolean eglTerminate(EGLDisplay);
