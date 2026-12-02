@@ -2,9 +2,9 @@
 
 **A native Android ARM64 overlay playground.** SurfaceLab hosts a floating panel in SurfaceFlinger and renders it with Dear ImGui and OpenGL ES, demonstrating touch input, dragging, a compact tile and runtime metrics.
 
-[中文](README.md) · [Download v0.1.0](https://github.com/2392741779/surface-lab/releases/tag/v0.1.0) · [Build notes](docs/building.md) · [Architecture](docs/architecture.md) · [Compatibility](docs/compatibility.md)
+[中文](README.md) · [Download v0.1.0](https://github.com/NangongXueya/surface-lab/releases/tag/v0.1.0) · [Build notes](docs/building.md) · [Architecture](docs/architecture.md) · [Compatibility](docs/compatibility.md)
 
-[![Build and test](https://github.com/2392741779/surface-lab/actions/workflows/build.yml/badge.svg)](https://github.com/2392741779/surface-lab/actions/workflows/build.yml)
+[![Build and test](https://github.com/NangongXueya/surface-lab/actions/workflows/build.yml/badge.svg)](https://github.com/NangongXueya/surface-lab/actions/workflows/build.yml)
 
 UI state and layout are separate from Android integration; a single executable embeds the shared library; standalone tools handle the NDK build, static verification, host regressions and packaging.
 
@@ -30,7 +30,7 @@ Images are rendered from the actual ImGui draw data on the host. The displayed `
 
 ## Download and run
 
-Download from the [v0.1.0 release page](https://github.com/2392741779/surface-lab/releases/tag/v0.1.0):
+Download from the [v0.1.0 release page](https://github.com/NangongXueya/surface-lab/releases/tag/v0.1.0):
 
 | Asset | Contents |
 | --- | --- |
@@ -75,14 +75,14 @@ Collect logs from the same launch when reporting a display or touch issue:
 logcat -d -s SurfaceLab.SF:V '*:S'
 ```
 
-See the [compatibility guide](docs/compatibility.md) and [issue template](https://github.com/2392741779/surface-lab/issues/new?template=bug_report.yml).
+See the [compatibility guide](docs/compatibility.md) and [issue template](https://github.com/NangongXueya/surface-lab/issues/new?template=bug_report.yml).
 
 ## Build from source
 
 Git, Python 3.9+ and Android NDK are required. The Python tools use only the standard library. NDK r28 (`28.0.13004108`) is the tested toolchain.
 
 ```sh
-git clone https://github.com/2392741779/surface-lab.git
+git clone https://github.com/NangongXueya/surface-lab.git
 cd surface-lab
 python tools/build.py --ndk /path/to/android-ndk-r28
 python tools/verify.py

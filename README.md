@@ -2,9 +2,9 @@
 
 **面向 Android ARM64 的原生悬浮窗实验项目。** 通过 SurfaceFlinger 承载窗口，使用 Dear ImGui 与 OpenGL ES 绘制界面，演示触控输入、窗口拖动、收起恢复和运行状态展示。
 
-[English](README.en.md) · [下载 v0.1.0](https://github.com/2392741779/surface-lab/releases/tag/v0.1.0) · [构建说明](docs/building.md) · [架构](docs/architecture.md) · [兼容性与排错](docs/compatibility.md)
+[English](README.en.md) · [下载 v0.1.0](https://github.com/NangongXueya/surface-lab/releases/tag/v0.1.0) · [构建说明](docs/building.md) · [架构](docs/architecture.md) · [兼容性与排错](docs/compatibility.md)
 
-[![Build and test](https://github.com/2392741779/surface-lab/actions/workflows/build.yml/badge.svg)](https://github.com/2392741779/surface-lab/actions/workflows/build.yml)
+[![Build and test](https://github.com/NangongXueya/surface-lab/actions/workflows/build.yml/badge.svg)](https://github.com/NangongXueya/surface-lab/actions/workflows/build.yml)
 
 SurfaceLab 将一个原生悬浮窗示例整理成便于阅读、构建和修改的开源工程：UI 与 Android 平台适配分离，启动器内嵌共享库，构建、静态校验、主机回归与打包均由独立脚本完成。适合研究原生 UI、触控事件流和 Android 图形适配。
 
@@ -30,7 +30,7 @@ SurfaceLab 将一个原生悬浮窗示例整理成便于阅读、构建和修改
 
 ## 下载与快速开始
 
-在 [v0.1.0 发布页](https://github.com/2392741779/surface-lab/releases/tag/v0.1.0) 下载：
+在 [v0.1.0 发布页](https://github.com/NangongXueya/surface-lab/releases/tag/v0.1.0) 下载：
 
 | 文件 | 用途 |
 | --- | --- |
@@ -75,14 +75,14 @@ Android/ROM、SELinux、linker namespace、输入设备协议和厂商图形实�
 logcat -d -s SurfaceLab.SF:V '*:S'
 ```
 
-详细判断见[兼容性与排错](docs/compatibility.md)。反馈问题请使用 [Bug 模板](https://github.com/2392741779/surface-lab/issues/new?template=bug_report.yml)，附机型、Android/ROM、版本及对应启动日志。
+详细判断见[兼容性与排错](docs/compatibility.md)。反馈问题请使用 [Bug 模板](https://github.com/NangongXueya/surface-lab/issues/new?template=bug_report.yml)，附机型、Android/ROM、版本及对应启动日志。
 
 ## 从源码构建
 
 需要 Git、Python 3.9+ 和 Android NDK；Python 工具仅使用标准库。已验证工具链为 NDK r28（`28.0.13004108`）。
 
 ```sh
-git clone https://github.com/2392741779/surface-lab.git
+git clone https://github.com/NangongXueya/surface-lab.git
 cd surface-lab
 python tools/build.py --ndk /path/to/android-ndk-r28
 python tools/verify.py
