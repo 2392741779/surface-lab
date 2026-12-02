@@ -4,7 +4,7 @@
 
 - Python 3.9+，仅标准库。
 - Android NDK；本次使用 r28 / `28.0.13004108`。
-- Linux 主机回归测试使用 g++、Python 3 和标准 Linux 头文件；Windows 通过 WSL 运行。macOS 可编译 Android 产物，但 Linux 输入测试需要 Linux 环境。
+- Linux 主机回归测试使用 g++、Python 3 和标准 Linux 头文件。完整测试中的 socket 身份校验用例需要 Linux root；UI 测试与预览无需 root。Windows 通过 WSL 运行。macOS 可编译 Android 产物，但 Linux 输入测试需要 Linux 环境。
 
 NDK 搜索顺序：`--ndk`、`ANDROID_NDK_HOME` / `ANDROID_NDK_ROOT` / `NDK_HOME`、Android SDK 的 `ndk/` 目录、PATH 中的 `ndk-build`。为了复现，推荐显式指定工具链。
 
@@ -35,8 +35,8 @@ python tools/build.py --ndk /path/to/android-ndk-r28 --no-demo-prompt
 
 ```sh
 python tools/verify.py
-python tools/test.py --suite input
-python tools/test.py --suite lifecycle
+sudo python3 tools/test.py --suite input
+sudo python3 tools/test.py --suite lifecycle
 python tools/test.py --suite ui
 python tools/preview.py
 ```
@@ -44,6 +44,8 @@ python tools/preview.py
 `verify.py` 检查 AArch64 ELF、LOAD 文件边界、16 KiB 对齐、NX 栈、RELRO、导出接口、内嵌数据和源码清单。它不检查 ROM 的实际加载权限。
 
 主机测试开启 AddressSanitizer / UndefinedBehaviorSanitizer，输出位于 `build/tests/`。UI 测试操作真实 ImGui 控件并用绘制数据生成预览；全部模拟依赖已放入 `tests/fixtures/`，不依赖历史 `build/` 备份。
+
+Windows 可用 `python tools/test.py --distribution Ubuntu-22.04 --wsl-user root` 选择测试用的 WSL 用户。Root 用于本机模拟进程和 socket 身份校验，不访问手机。
 
 ## 打包
 

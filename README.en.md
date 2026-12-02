@@ -99,18 +99,18 @@ Alternatively set `ANDROID_NDK_HOME`. Builds use a temporary directory and suppo
 
 ## Tests, previews and packaging
 
-Linux host tests require g++, Python and standard Linux headers. Windows uses WSL. Build Android artifacts before lifecycle tests.
+Linux host tests require g++, Python and standard Linux headers. Socket credential fixtures in the full suite require Linux root; UI tests and previews can run unprivileged. Windows uses WSL. Build Android artifacts before lifecycle tests.
 
 ```sh
-python tools/test.py
-python tools/preview.py
+sudo python3 tools/test.py
+python3 tools/preview.py
 python tools/package.py --kind all
 ```
 
 Windows may select a WSL distribution explicitly:
 
 ```powershell
-python tools/test.py --distribution Ubuntu-22.04
+python tools/test.py --distribution Ubuntu-22.04 --wsl-user root
 python tools/preview.py --distribution Ubuntu-22.04
 ```
 

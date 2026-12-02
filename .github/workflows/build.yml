@@ -31,7 +31,7 @@ jobs:
       - name: Verify ELF and embedded payload
         run: python tools/verify.py
       - name: Run isolated host regressions
-        run: python tools/test.py
+        run: sudo "$(command -v python)" tools/test.py
       - name: Prepare source and release archives
         run: python tools/package.py --kind all
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

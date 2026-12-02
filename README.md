@@ -107,18 +107,18 @@ python tools/verify.py
 
 ## 测试、预览与打包
 
-主机测试在 Linux 下运行，需要 g++、Python 和标准 Linux 头文件；Windows 通过 WSL 运行。生命周期测试需要先完成 Android 构建。
+主机测试在 Linux 下运行，需要 g++、Python 和标准 Linux 头文件；Windows 通过 WSL 运行。完整测试中的 socket 身份校验用例需要 Linux root，UI 测试和预览可由普通用户运行。生命周期测试需要先完成 Android 构建。
 
 ```sh
-python tools/test.py
-python tools/preview.py
+sudo python3 tools/test.py
+python3 tools/preview.py
 python tools/package.py --kind all
 ```
 
 Windows 可显式选择 WSL 发行版：
 
 ```powershell
-python tools/test.py --distribution Ubuntu-22.04
+python tools/test.py --distribution Ubuntu-22.04 --wsl-user root
 python tools/preview.py --distribution Ubuntu-22.04
 ```
 

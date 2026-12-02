@@ -10,12 +10,17 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--suite", choices=("all", "input", "lifecycle", "ui"), default="all")
     parser.add_argument("--distribution", help="optional WSL distribution, otherwise use the WSL default")
+    parser.add_argument("--wsl-user", help="WSL user on Windows; use root for input/lifecycle credential fixtures")
     args = parser.parse_args()
+    if args.wsl_user and os.name != "nt":
+        parser.error("--wsl-user is only available on Windows")
     prefix = []
     if os.name == "nt":
         prefix = ["wsl.exe"]
         if args.distribution:
             prefix += ["--distribution", args.distribution]
+        if args.wsl_user:
+            prefix += ["--user", args.wsl_user]
         prefix += ["--exec"]
         base = subprocess.check_output(prefix + ["wslpath", "-a", str(ROOT)], text=True, encoding="utf-8").strip()
     else:
